@@ -1,0 +1,169 @@
+# ================================
+# AI AGENT CONFIGURATION TEMPLATE
+# ================================
+# 
+# Copiez ce fichier vers .env et remplissez avec vos valeurs.
+# ⚠️ IMPORTANT: Ne jamais commiter le fichier .env en production !
+
+# ================================
+# AI PROVIDERS CONFIGURATION
+# ================================
+
+# Clé API Anthropic (Claude) - OBLIGATOIRE
+ANTHROPIC_API_KEY=your_anthropic_api_key_here
+
+# Clé API OpenAI - OPTIONNELLE (fallback provider)
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Provider par défaut (claude ou openai)
+DEFAULT_AI_PROVIDER=claude
+
+# Température du modèle IA (0.0 = déterministe, 1.0 = créatif)
+AI_MODEL_TEMPERATURE=0.1
+
+# Nombre maximum de tokens pour les réponses IA
+AI_MAX_TOKENS=4000
+
+# ================================
+# SERVICES EXTERNES CONFIGURATION
+# ================================
+
+# GitHub Token pour accès repository et création PR
+GITHUB_TOKEN=your_github_personal_access_token_here
+
+# Monday.com OAuth Configuration (nouvelle méthode)
+MONDAY_CLIENT_ID=your_monday_client_id_here
+MONDAY_CLIENT_KEY=your_monday_client_key_here
+MONDAY_APP_ID=your_monday_app_id_here
+
+# Monday.com Board Configuration
+MONDAY_BOARD_ID=your_monday_board_id_here
+MONDAY_TASK_COLUMN_ID=your_task_column_id_here
+MONDAY_STATUS_COLUMN_ID=your_status_column_id_here
+
+# ================================
+# WEBHOOK SECURITY
+# ================================
+
+# Secret pour valider les webhooks Monday.com
+WEBHOOK_SECRET=your_webhook_secret_here
+
+# Origines autorisées pour CORS
+ALLOWED_ORIGINS=*
+
+# ================================
+# RABBITMQ CONFIGURATION
+# ================================
+
+# RabbitMQ Server Configuration
+RABBITMQ_HOST=localhost
+RABBITMQ_PORT=5672
+RABBITMQ_VHOST=ai_agent
+RABBITMQ_USER=ai_agent_user
+RABBITMQ_PASSWORD=secure_password_123
+RABBITMQ_MANAGEMENT_PORT=15672
+RABBITMQ_ENABLE_MANAGEMENT=true
+
+# ================================
+# DATABASE CONFIGURATION
+# ================================
+
+# PostgreSQL Database URL pour les résultats et logs
+DATABASE_URL=postgresql://admin:password@localhost:5432/ai_agent_admin
+
+# Redis URL (optionnel - pour cache)
+REDIS_URL=redis://localhost:6379/0
+
+# ================================
+# GIT CONFIGURATION
+# ================================
+
+# Repository par défaut pour les tests
+DEFAULT_REPO_URL=https://github.com/your-org/your-repo.git
+
+# Branche de base par défaut
+DEFAULT_BASE_BRANCH=main
+
+# Configuration Git pour les commits automatiques
+GIT_USER_NAME=AI-Agent
+GIT_USER_EMAIL=ai-agent@yourcompany.com
+
+# ================================
+# SECURITY & AUTH
+# ================================
+
+# Clé secrète pour JWT et sessions
+SECRET_KEY=your_super_secret_key_for_jwt_here
+
+# Durée d'expiration des tokens d'accès (en minutes)
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+
+# ================================
+# APPLICATION CONFIGURATION
+# ================================
+
+# Mode debug (true/false)
+DEBUG=false
+
+# Niveau de log (DEBUG, INFO, WARNING, ERROR)
+LOG_LEVEL=INFO
+
+# URL du frontend d'administration
+ADMIN_FRONTEND_URL=http://localhost:3000
+
+# ================================
+# TESTING CONFIGURATION
+# ================================
+
+# Activer les smoke tests
+ENABLE_SMOKE_TESTS=true
+
+# Seuil de couverture de code minimum (%)
+TEST_COVERAGE_THRESHOLD=80
+
+# Nombre maximum de tentatives pour les tests
+MAX_TEST_RETRIES=3
+
+# ================================
+# TIMEOUTS CONFIGURATION
+# ================================
+
+# Timeout pour les tâches complètes (en secondes)
+TASK_TIMEOUT=1800
+
+# Timeout pour les tests individuels (en secondes)
+TEST_TIMEOUT=300
+
+# ================================
+# MONITORING CONFIGURATION
+# ================================
+
+# Activer les métriques
+ENABLE_METRICS=true
+
+# Port pour les métriques Prometheus (optionnel)
+METRICS_PORT=8080
+
+# ================================
+# MONDAY.COM OAUTH SETUP GUIDE
+# ================================
+# 
+# Pour obtenir vos credentials Monday.com OAuth :
+# 
+# 1. Allez sur https://monday.com/developers/apps
+# 2. Créez une nouvelle app
+# 3. Dans "App Settings" :
+#    - Notez votre APP_ID
+#    - Notez votre CLIENT_ID  
+#    - Générez et notez votre CLIENT_KEY
+# 4. Dans "OAuth & Permissions" :
+#    - Ajoutez les scopes : boards:read, boards:write, items:read, items:write
+#    - Configurez l'URL de redirection si nécessaire
+# 5. Dans "Webhooks" :
+#    - Configurez l'endpoint : https://yourdomain.com/webhook/monday
+#    - Sélectionnez les événements : item creation, status change
+#    - Notez le webhook secret généré
+# 
+# ⚠️ IMPORTANT: Gardez ces credentials secrets et ne les commitez jamais !
+# 
+# ================================ 
